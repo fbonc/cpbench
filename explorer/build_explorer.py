@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 EXPLORER_DIR = Path(__file__).resolve().parent
-SOURCE = EXPLORER_DIR.parent / "analysis" / "healthcp_bench_results.csv"
+SOURCE = EXPLORER_DIR.parent / "data" / "healthcp_bench_results.csv"
 
 
 def main():
