@@ -1,6 +1,6 @@
 # Research coverage tracker
 
-[Analysis overview](../analysis.md) · [Research journal](../03_research_journal.md) · [Analysis plan](../analysis-plan.md)
+[Analysis overview](../analysis.md) · [Research journal](../03_research_journal.md)
 
 The [inventory](../01_experiment_inventory/inventory.ipynb) found results for 38 of 84 planned items. Each row below links to the general pattern, the evidence available so far and the follow-up notebooks. The last column identifies a remaining check.
 
@@ -18,7 +18,7 @@ The [inventory](../01_experiment_inventory/inventory.ipynb) found results for 38
 | Overview | Current evidence | Focused follow-ups | Next check |
 |---|---|---|---|
 | [RQ5 · Predictive model](rq5_predictive_model/00_overview.ipynb) | We compared 19 model pairs at similar coverage. | [AUROC, accuracy and ECE](rq5_predictive_model/02_model_quality.ipynb) · [Model × method](rq5_predictive_model/01_models_and_methods.ipynb) | Repeat with independently trained models. |
-| [RQ6 · Calibration data](rq6_calibration_data/00_overview.ipynb) | 144 settings have complete results at all seven budgets. | [Budget interactions](rq6_calibration_data/03_budget_interactions.ipynb) · [Persistent shortfalls](rq6_calibration_data/02_persistent_shortfalls.ipynb) · [Cross-site gap](rq6_calibration_data/01_budget_and_source.ipynb) | Hold test patients fixed as the calibration sample changes. |
+| [RQ6 · Calibration data](rq6_calibration_data/00_overview.ipynb) | 144 settings have complete results at all seven budgets. | [Budget interactions](rq6_calibration_data/03_budget_interactions.ipynb) · [Persistent undercoverage](rq6_calibration_data/02_persistent_undercoverage.ipynb) · [Cross-site gap](rq6_calibration_data/01_budget_and_source.ipynb) | Hold test patients fixed as the calibration sample changes. |
 | [RQ7 · Distribution shift](rq7_distribution_shift/00_overview.ipynb) | Seven real shifts allow calibration comparisons. Simulated shifts also have an unshifted baseline. | [Synthetic baselines](rq7_distribution_shift/02_synthetic_baselines.ipynb) · [Real shifts](rq7_distribution_shift/03_real_shifts.ipynb) · [Ordering reversals](rq7_distribution_shift/01_synthetic_shifts.ipynb) | Verify calibration access and obtain an unshifted comparison for real shifts. |
 
 ## Check what transfers
@@ -33,7 +33,7 @@ The [inventory](../01_experiment_inventory/inventory.ipynb) found results for 38
 
 | Question | Missing evidence |
 |---|---|
-| RQ1, RQ4 | Individual attempts with split and seed IDs to measure shortfall frequency and stability |
+| RQ1, RQ4 | Individual attempts with split and seed IDs to measure how often undercoverage occurs and how much coverage varies |
 | RQ2 | Patient-level predictions to compare single-label and empty sets |
 | RQ3 | Class and subgroup identities, counts and coverage to identify who is poorly covered |
 | RQ5 | New training runs to separate differences between architectures from differences between checkpoints |
@@ -50,6 +50,6 @@ Use a Python 3.10+ Jupyter kernel with pandas and Matplotlib. Run any notebook f
 
 After a new export, rerun the [inventory](../01_experiment_inventory/inventory.ipynb). Use the [interaction map](../01_experiment_inventory/interactions.ipynb) when a pattern suggests a two-factor comparison. Record the result and exceptions in the [journal](../03_research_journal.md), then update the evidence and next check in the relevant row.
 
-Rerun `00_overview.ipynb` first in each affected folder. Keep the same comparison rules and check whether flagged cases changed. Add a numbered follow-up only for a distinct test. Use the [analysis plan](../analysis-plan.md) to decide when to move on.
+Rerun `00_overview.ipynb` first in each affected folder. Keep the same comparison rules and check whether flagged cases changed. Add a numbered follow-up only for a distinct test.
 
 </details>

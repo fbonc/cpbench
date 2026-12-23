@@ -58,7 +58,7 @@ def classification(panel, extra=(), *, references=False, attempts=False):
         if parts.n.notna().any() or col == "singleton_accuracy":
             rows[col + "_partial"] = parts.n.lt(rows.n_runs).fillna(False)
     rows["gap"] = (100 * (rows.coverage - rows.target_coverage)).round(6)
-    rows["shortfall"] = (-rows.gap).clip(lower=0)
+    rows["undercoverage"] = (-rows.gap).clip(lower=0)
     rows["abs_gap"] = rows.gap.abs()
     return rows
 
@@ -112,7 +112,7 @@ def pairs(rows, factor, metrics, keys=None):
     return joined.reset_index(drop=True)
 
 
-def rectangles(rows, first, second, metrics=("shortfall", "set_size")):
+def rectangles(rows, first, second, metrics=("undercoverage", "set_size")):
     """All complete 2 × 2 contrasts in a single classification panel.
 
     For each first-factor pair, compare its signed differences at two levels
@@ -174,8 +174,8 @@ def interaction_summary(rows, contrasts):
     for a, b in contrasts:
         grid = rectangles(rows, a, b)
         records.append([f"{labels[a]} × {labels[b]}", len(grid),
-                        grid.shortfall.abs().median(), grid.shortfall.abs().quantile(.9),
-                        reversals(grid, "shortfall").sum(), reversals(grid, "shortfall", 1).sum(),
+                        grid.undercoverage.abs().median(), grid.undercoverage.abs().quantile(.9),
+                        reversals(grid, "undercoverage").sum(), reversals(grid, "undercoverage", 1).sum(),
                         grid.set_size.abs().median(), reversals(grid, "set_size", .01).sum()])
     return pd.DataFrame(records, columns=["Contrast", "Grids", "Median pp", "90th pp",
                                           "Flips", "Both >1 pp", "Median labels", "Flips >0.01"]).round(3)

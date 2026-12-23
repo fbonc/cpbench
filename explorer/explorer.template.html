@@ -593,7 +593,7 @@
           return acc;
         }, {});
     const labels = {
-      gap: "Coverage gap",
+      gap: "Coverage deviation",
       worst_class_coverage: "Worst-class coverage",
       set_size: "Set size",
       coverage: "Coverage",
@@ -907,7 +907,7 @@
         body +
         "</tbody></table>";
       const notes = {
-        gap: "Observed coverage minus nominal coverage in percentage points. Colors saturate at ±5 pp. Negative values indicate undercoverage.",
+        gap: "Empirical coverage minus nominal coverage in percentage points. Negative values indicate undercoverage and positive values indicate overcoverage. Colors saturate at ±5 pp.",
         worst_class_coverage:
           "The lowest reported coverage across classes. Darker cells indicate higher coverage. A marginal coverage guarantee does not ensure coverage for every class.",
         set_size:
@@ -1051,7 +1051,7 @@
           .join("") +
         "</tbody></table>";
       $("description").textContent =
-        "All methods in this setting. Original CSV units and ± summaries are preserved. Derived coverage gaps are in percentage points. Scroll horizontally for additional metrics.";
+        "All methods in this setting. Original CSV units and ± summaries are preserved. Coverage deviations are in percentage points. Scroll horizontally for additional metrics.";
       $("detail").showModal();
       $("raw").scrollLeft = 0;
       $("raw").scrollTop = 0;

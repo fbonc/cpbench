@@ -1,6 +1,6 @@
 # 03 · Research journal
 
-[Analysis overview](analysis.md) · [Research coverage tracker](02_exploratory_analysis/README.md) · [Analysis plan](analysis-plan.md)
+[Analysis overview](analysis.md) · [Research coverage tracker](02_exploratory_analysis/README.md)
 
 | Reading order | Questions |
 |---|---|
@@ -8,11 +8,9 @@
 | Explain differences | [RQ5 predictive model](#rq5-predictive-model) · [RQ6 calibration data](#rq6-calibration-data) · [RQ7 distribution shift](#rq7-distribution-shift) |
 | Check what transfers | [RQ8 method selection](#rq8-method-selection) · [RQ9 generalizability](#rq9-generalizability) |
 
-**Evidence base.** Observations O01–O23 use the [results export](../data/healthcp_bench_results.csv), SHA-256 prefix `83bf97bff99f8ecb`. The main campaign and extension share this export. All checks are exploratory. The [inventory](01_experiment_inventory/inventory.ipynb) describes the available configurations. Coverage differences are in percentage points (pp).
+**Evidence base.** Observations O01–O23 use the [results export](../data/healthcp_bench_results.csv), SHA-256 prefix `83bf97bff99f8ecb`. The main campaign and extension share this export. All checks are exploratory. The [inventory](01_experiment_inventory/inventory.ipynb) describes the available configurations. [RQ1](analysis.md#rq1-validity) defines coverage deviation and [RQ7](analysis.md#rq7-distribution-shift) explains how we average undercoverage. Both are measured in percentage points (pp).
 
-**Scope revision · 22 December.** We now include ACI wherever evaluated. The label-shift oracle stays separate throughout the classification summaries. Previously some overviews included the oracle while selected comparisons excluded ACI. For continuity, the earlier coverage screen found APS alone within 1 pp across seven shared candidates, and the earlier constrained selection gave per-class calibration 46 wins or ties. With ACI, those results become two of eight candidates and 44 wins or ties. The 49 switches persist. [O21](#o21) compares deployment constraints.
-
-The O-numbers identify observations across updates. Start each question with the linked overview. For each follow-up, record the selection rule, how often it applied, the explanation tested and what changed. Keep the original observation when a check contradicts it.
+The O-numbers identify observations across updates. We start each question with the linked overview. For each follow-up, we record the selection rule, how often it applied, the explanation tested and what changed. We keep the original observation when a check contradicts it.
 
 ## RQ1. Validity
 
@@ -20,13 +18,13 @@ The O-numbers identify observations across updates. Start each question with the
 
 ### O04
 
-**Does one method explain the coverage shortfalls?** [Coverage targets](02_exploratory_analysis/rq1_validity/01_coverage_targets.ipynb)
+**Does one method explain the undercoverage on TUEV?** [Coverage targets](02_exploratory_analysis/rq1_validity/01_coverage_targets.ipynb)
 
-**Observation.** At a 90% target the median gap across 272 main-campaign patient-split configurations was −0.01 pp. TUEV accounted for all 14 shortfalls over 1 pp, including one of 10.41 pp under `neighborhood`.
+**Observation.** At a 90% target the median coverage deviation across 272 main-campaign patient-split configurations was −0.01 pp. All 14 configurations more than 1 pp below target came from TUEV. Coverage for `neighborhood` was as much as 10.41 pp below target.
 
-**Hypothesis and check.** If one outlier method explained the pattern, removing it should largely eliminate the cluster. Removing `neighborhood` left 12 shortfalls across eight methods. At the 90% target, all flagged configurations still came from TUEV when we used cutoffs of 0.5 or 2 pp. Across four targets, TUEV accounted for 38 of 39 shortfalls over 1 pp. In the extension, 11 shortfalls at 90% spanned seven tasks.
+**Hypothesis and check.** If one outlier method explained the pattern, removing it should largely eliminate the cluster. Removing `neighborhood` left 12 configurations more than 1 pp below target across eight methods. At the 90% target, all flagged configurations still came from TUEV when we used cutoffs of 0.5 or 2 pp. Across four targets, TUEV accounted for 38 of 39 configurations more than 1 pp below target. At the 90% target in the extension, 11 such configurations spanned seven tasks.
 
-**Next test.** Repeat on fresh patient splits and compare patient-weighted and event-weighted coverage. Check whether patients contributing many EEG events dominate the shortfall. These cutoffs are descriptive.
+**Next test.** Repeat on fresh patient splits and compare patient-weighted and event-weighted coverage. Check whether patients contributing many EEG events account for most of the undercoverage. These cutoffs are descriptive.
 
 **Exception worth auditing.** Of 816 adjacent target changes, one decreased mean size. MIMIC-IV length-of-stay RNN with SAPS fell from 4.6848 to 4.5001 labels between 80% and 90%. Check score tuning, seeds and common splits before inferring a nesting problem.
 
@@ -44,7 +42,7 @@ The O-numbers identify observations across updates. Start each question with the
 
 **Which methods stay close to target?** [Matched method comparisons](02_exploratory_analysis/rq1_validity/03_method_comparisons.ipynb)
 
-Eight of 18 candidates covered all 216 classification settings across four targets on patient splits. APS and ACI stayed within 1 pp throughout. ACI receives immediate feedback, while APS uses fixed calibration. BBSE fell over 1 pp short in 27 settings and exceeded target by over 1 pp in 19. RC3P exceeded it by over 1 pp in 51.
+Eight of 18 candidates covered all 216 classification settings across four targets on patient splits. APS and ACI stayed within 1 pp throughout. ACI receives immediate feedback, while APS uses fixed calibration. BBSE was more than 1 pp below target in 27 settings and more than 1 pp above in 19. RC3P was more than 1 pp above target in 51.
 
 **Check.** LABEL and threshold agreed on coverage, size, worst-class coverage and empty rate in all 216 settings at reported precision. Verify the implementation and predictions before treating them as equivalent. [O15](#o15) and [O16](#o16) check sensitivity to counting them once.
 
@@ -66,7 +64,7 @@ Eight of 18 candidates covered all 216 classification settings across four targe
 
 **Does one regression method yield the narrowest intervals across targets?** [Regression intervals](02_exploratory_analysis/rq2_efficiency/02_regression_intervals.ipynb)
 
-**Check.** Seven ACI width summaries reported fewer observations than attempts. The all-method table includes ACI and compares it with EnbPI under immediate feedback. A separate sensitivity check excludes ACI for consistent width counts across targets. Missing counts elsewhere leave denominators uncertain. The largest absolute coverage gap among retained configurations was 0.22 pp.
+**Check.** Seven ACI width summaries reported fewer observations than attempts. The all-method table includes ACI and compares it with EnbPI under immediate feedback. A separate sensitivity check excludes ACI for consistent width counts across targets. Missing counts elsewhere leave denominators uncertain. The largest absolute coverage deviation among retained configurations was 0.22 pp.
 
 **Finding.** On MIMIC-IV length of stay, mean CQR intervals were 17% wider than EnbPI for the RNN and 13% wider for the Transformer at 80%. At 99%, CQR was 41% and 35% narrower, respectively. CQR had the lowest reported median width in all eight model–target combinations.
 
@@ -188,7 +186,7 @@ Compare models within the same method and protocol. Of 306 method-specific contr
 
 [Overview notebook](02_exploratory_analysis/rq6_calibration_data/00_overview.ipynb) · [Summary](analysis.md#rq6-calibration-data) · [O03](#o03) records what happens to execution failures as the budget grows.
 
-Of 168 non-oracle settings in the budget experiment, 144 had complete results at every budget. The 24 excluded settings used BBSE. At 1,000 patients the median absolute gap was 0.16 pp, yet the largest shortfall was 12.35 pp on MIMIC-IV to eICU. O07 examines APS in that scenario.
+Of 168 non-oracle settings in the budget experiment, 144 had complete results at every budget. The 24 excluded settings used BBSE. At 1,000 patients the median absolute coverage deviation was 0.16 pp, yet one MIMIC-IV to eICU configuration was 12.35 pp below target. O07 examines APS in that scenario.
 
 ### O07
 
@@ -202,21 +200,21 @@ Of 168 non-oracle settings in the budget experiment, 144 had complete results at
 
 ### O12
 
-**Does a smaller typical gap mean fewer shortfalls?** [Track the same settings across budgets](02_exploratory_analysis/rq6_calibration_data/02_persistent_shortfalls.ipynb)
+**Does a smaller absolute coverage deviation mean less frequent undercoverage?** [Track the same settings across budgets](02_exploratory_analysis/rq6_calibration_data/02_persistent_undercoverage.ipynb)
 
-**Observation.** From 10 to 1,000 patients, the median absolute gap fell from 1.855 to 0.16 pp. Of 144 settings, the number more than 1 pp above target fell from 77 to 6. The number more than 1 pp below target rose from 20 to 25.
+**Observation.** From 10 to 1,000 patients, the median absolute coverage deviation fell from 1.855 to 0.16 pp. Of 144 settings, the number more than 1 pp above target fell from 77 to 6. The number more than 1 pp below target rose from 20 to 25.
 
-**Check.** All shortfalls over 1 pp occurred among the 72 source-calibrated settings. Of these, 17 fell short at both endpoints, eight only at 1,000 and three only at 10. Sixteen fell short at every budget. More settings fell short at 1,000 than at 10 even after excluding MIMIC-IV to eICU or changing the cutoff to 0.5 or 2 pp.
+**Check.** Undercoverage greater than 1 pp occurred only among the 72 source-calibrated settings. Seventeen crossed this threshold at both endpoints, eight only at 1,000 and three only at 10. Sixteen remained more than 1 pp below target at every budget. The count was still higher at 1,000 than at 10 after excluding MIMIC-IV to eICU or changing the cutoff to 0.5 or 2 pp.
 
-**Next test.** A mismatch between calibration and test populations could explain persistent shortfalls. Verify patient membership and label access in each pool. Repeat the source comparison on common test patients and fresh splits.
+**Next test.** A mismatch between calibration and test populations could explain persistent undercoverage. Verify patient membership and label access in each pool. Repeat the source comparison on common test patients and fresh splits.
 
 ### O17
 
 **Do methods benefit equally from larger budgets?** [Budget interactions](02_exploratory_analysis/rq6_calibration_data/03_budget_interactions.ipynb)
 
-Across 24 matched model, source and shift settings, the reduction in absolute coverage gap from 10 to 1,000 patients was larger for APS than LABEL in 17 cases, but larger for APS than KDE in only nine. A large reduction can reflect a poor starting point. KDE’s median absolute gap fell from 5.205 to 0.35 pp and APS’s from 2.30 to 0.15 pp.
+Across 24 matched model, source and shift settings, the reduction in absolute coverage deviation from 10 to 1,000 patients was larger for APS than LABEL in 17 cases, but larger for APS than KDE in only nine. A large reduction can reflect a poor starting point. KDE’s median absolute coverage deviation fell from 5.205 to 0.35 pp and APS’s from 2.30 to 0.15 pp.
 
-**BBSE sensitivity.** Restricting to 100–1,000 patients retains all BBSE settings. Across 168 complete non-oracle trajectories, the median absolute gap fell from 0.560 to 0.225 pp while the number over 1 pp short rose from 22 to 30. The pattern in [O12](#o12) persists. The model ordering by shortfall reversed by over 1 pp on both sides in 10 of 1,618 model × budget comparisons. Check per-draw class counts and failures before interpreting why.
+**BBSE sensitivity.** Restricting to 100–1,000 patients retains all BBSE settings. Across 168 complete non-oracle trajectories, the median absolute coverage deviation fell from 0.560 to 0.225 pp while the number more than 1 pp below target rose from 22 to 30. The pattern in [O12](#o12) persists. In 10 of 1,618 model × budget comparisons, changing the budget reversed which model had less undercoverage. The difference exceeded 1 pp at both budgets in those cases. Check per-draw class counts and failures before interpreting why.
 
 ## RQ7. Distribution shift
 
@@ -226,26 +224,26 @@ Across 24 matched model, source and shift settings, the reduction in absolute co
 
 **Does the preferred CP method change with the type of shift?** [Synthetic shifts](02_exploratory_analysis/rq7_distribution_shift/01_synthetic_shifts.ipynb)
 
-**Measure.** For each of eight matched task–model settings, take the larger of zero and 90% minus observed coverage. Average these shortfalls. Excess coverage in one setting cannot offset another setting's deficit. Compare methods within each scenario. Shift levels across families have different meanings.
+**Measure.** Compute undercoverage as max(0, 90% − empirical coverage) for each of eight matched task–model settings. Average these values so overcoverage in one setting cannot offset undercoverage elsewhere. Compare methods within each scenario. Shift levels across families have different meanings.
 
-| Synthetic scenario | APS shortfall (pp) | Per-class shortfall (pp) |
+| Synthetic scenario | APS mean undercoverage (pp) | Per-class mean undercoverage (pp) |
 |---|---:|---:|
 | `confidence-2/source` | 0.37 | 28.54 |
 | `confidence-1/source` | 0.28 | 15.99 |
 | `label+1/source` | 2.15 | 0.40 |
 | `label+2/source` | 6.16 | 0.31 |
 
-**Check.** The ordering reversed at both magnitudes. At `label+2/source`, ChestX-ray14 and MIMIC-IV mortality drove most of the advantage for per-class calibration. TUEV still favored APS. With the `target` suffix, APS had the smaller average shortfall in all four scenarios.
+**Check.** The ordering reversed at both magnitudes. At `label+2/source`, ChestX-ray14 and MIMIC-IV mortality drove most of the advantage for per-class calibration. TUEV still favored APS. With the `target` suffix, APS had lower mean undercoverage in all four scenarios.
 
-**Next test.** Repeat each perturbation at fixed severity across new seeds. Check signed gaps and set sizes alongside shortfall. At `confidence-2/source`, APS had a smaller shortfall in all eight settings but smaller sets in only four. Verify how the shifts and calibration sources were constructed before translating this result to real sites.
+**Next test.** Repeat each perturbation at fixed severity across new seeds. Check coverage deviation and set size alongside undercoverage. At `confidence-2/source`, APS had less undercoverage in all eight settings but smaller sets in only four. Verify how the shifts and calibration sources were constructed before translating this result to real sites.
 
-**2026-12-21 · Same-level check.** The original contrast changed both shift family and direction. Holding the source suffix and level −2 fixed, APS minus per-class shortfall averaged −28.17 pp under confidence shift and +1.01 pp under label shift. The average ordering also reversed at −1. Only two of eight settings individually switched strict preference at each level. A reversal of the mean need not be typical. At +1, per-class calibration had the smaller mean shortfall in both families.
+**2026-12-21 · Same-level check.** The original contrast changed both shift family and direction. Holding the source suffix and level −2 fixed, the mean difference in undercoverage (APS minus per-class calibration) was −28.17 pp under confidence shift and +1.01 pp under label shift. The average ordering also reversed at −1. Only two of eight settings individually switched strict preference at each level. A reversal of the mean need not be typical. At +1, per-class calibration had lower mean undercoverage in both families.
 
 ### O18
 
 **Which synthetic shifts change reliability most?** [Changes from the unshifted baseline](02_exploratory_analysis/rq7_distribution_shift/02_synthetic_baselines.ipynb)
 
-All 2,077 complete candidate rows matched a main-campaign protocol. Across the 12 methods present throughout, mean shortfall under confidence shifts increased by 6.645 pp with source calibration and 0.093 pp with target calibration. At confidence −2 the mean source disadvantage was 12.603 pp versus a median of 1.965 pp. Large differences drive the average.
+All 2,077 complete candidate rows matched a main-campaign protocol. Across the 12 methods present throughout, mean undercoverage under confidence shifts increased by 6.645 pp with source calibration and 0.093 pp with target calibration. At confidence −2 the mean source disadvantage was 12.603 pp versus a median of 1.965 pp. Large differences drive the average.
 
 **Check.** Across families at the same signed level, 146 of 7,452 method comparisons reversed by over 1 pp on both sides. Only two of 622 model comparisons did. Mean test counts differed in 575 of 958 two-model settings with recorded counts. ACI lacks these counts. Verify patient selection, calibration access and shift construction before attributing changes to architecture.
 
@@ -255,11 +253,11 @@ All 2,077 complete candidate rows matched a main-campaign protocol. Across the 1
 
 **Calibration population.** The [split code](https://github.com/lehendo/PyHealth/blob/6b8537949eff16621bdb7fc00105351302c11e9b/pyhealth/benchmarks/cpbench/scenarios/splits.py#L121-L151) separates the held-out population. The [evaluation code](https://github.com/lehendo/PyHealth/blob/6b8537949eff16621bdb7fc00105351302c11e9b/pyhealth/benchmarks/cpbench/shared/evaluation_preparation.py#L228-L246) draws calibration examples from that population under `pool` and from the original population under `source`. The CSV does not verify the exact revision or individual assignments.
 
-At 90%, giving each of six shared methods and two models equal weight, mean coverage rose from 85.119% to 89.946% for MIMIC-IV to eICU and from 88.726% to 90.053% for earlier to later MIMIC-IV years. In the Midwest, mean coverage fell from 90.621% to 89.996% while the average shortfall declined. Coverage above target contributes zero shortfall. [O07](#o07) checks one method at fixed budgets.
+At 90%, giving each of six shared methods and two models equal weight, mean coverage rose from 85.119% to 89.946% for MIMIC-IV to eICU and from 88.726% to 90.053% for earlier to later MIMIC-IV years. In the Midwest, mean coverage fell from 90.621% to 89.996% while mean undercoverage also declined. Cases above target contribute zero to this measure. [O07](#o07) checks one method at fixed budgets.
 
 Across four eICU regions at 90%, three of 30 method-pair and model comparisons reversed by more than 1 pp in both directions with source calibration. None did with pool calibration. Six methods were shared across all real shifts.
 
-**Check.** Giving seven scenarios equal weight, the mean shortfall reduction with pool calibration was 2.81 pp at 80% and 0.79 pp at 99%. The Midwest showed the opposite trend. MIMIC-IV to eICU retained a 3.795 pp difference at 99%. Check sample counts and patient overlap because source and pool sizes also change.
+**Check.** Giving seven scenarios equal weight, the reduction in mean undercoverage with pool calibration was 2.81 pp at 80% and 0.79 pp at 99%. The Midwest showed the opposite trend. MIMIC-IV to eICU retained a 3.795 pp difference at 99%. Check sample counts and patient overlap because source and pool sizes also change.
 
 ## RQ8. Method selection
 
@@ -302,13 +300,13 @@ No added option qualified on the three previously ineligible TUEV settings. The 
 
 **Order and feedback.** Ordered ACI had larger sets and higher worst-class coverage than default ACI in all 16 MIMIC-IV temporal comparisons across targets and all 28 across budgets. Both variants receive immediate labels. Check tuning and outcome timing before attributing the difference to ordering.
 
-**Oracle reference.** In the 48 patient-split pairs with both methods at 90%, BBSE’s absolute coverage gap exceeded the oracle’s by a median 0.14 pp. BBSE was closer in five pairs. At fixed budgets, only 112 of 168 BBSE configurations completed every attempt. [O03](#o03) records the missing attempts.
+**Oracle reference.** In the 48 patient-split pairs with both methods at 90%, BBSE’s absolute coverage deviation exceeded the oracle’s by a median 0.14 pp. BBSE was closer in five pairs. At fixed budgets, only 112 of 168 BBSE configurations completed every attempt. [O03](#o03) records the missing attempts.
 
 **Next test.** Fix the data a site can supply and compare the same online algorithm under immediate, delayed and withheld feedback. Vary batch size for shift estimation. Report improvements and losses on common test patients, including worst-class coverage, size and failure rates. The current contrasts combine algorithm and information differences.
 
 ## RQ9. Generalizability
 
-[Overview notebook](02_exploratory_analysis/rq9_generalizability/00_overview.ipynb) · [Summary](analysis.md#rq9-generalizability) · [O04](#o04) revisits coverage shortfalls in the extension. [O06](#o06) compares model differences on MIMIC-III and MIMIC-IV.
+[Overview notebook](02_exploratory_analysis/rq9_generalizability/00_overview.ipynb) · [Summary](analysis.md#rq9-generalizability) · [O04](#o04) revisits undercoverage in the extension. [O06](#o06) compares model differences on MIMIC-III and MIMIC-IV.
 
 ### O11
 
@@ -348,4 +346,4 @@ The [suite](https://github.com/lehendo/PyHealth/blob/6b8537949eff16621bdb7fc0010
 
 ## Updating the journal
 
-Add a new observation under the RQ it answers. Use the next available O-number, link the notebook and export, and cross-link any other relevant RQs. For an existing observation, append a dated check with the denominator, result, exceptions and next test. Update the [tracker](02_exploratory_analysis/README.md) when the next check changes.
+We add each new observation under the question it answers, assign the next O-number and link its notebook and export. For an existing observation, we append a dated check with the denominator, result, exceptions and next test. We update the [tracker](02_exploratory_analysis/README.md) when the next check changes.
