@@ -1,6 +1,4 @@
-# CPBench
-
-CPBench benchmarks conformal prediction methods across healthcare datasets, tasks, and models. Experiments are ongoing, so the current results are preliminary.
+CPBench benchmarks conformal prediction methods across healthcare datasets, tasks, and models.
 
 ## Analysis
 
