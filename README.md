@@ -4,10 +4,10 @@ CPBench benchmarks conformal prediction methods across healthcare datasets, task
 
 ## Analysis
 
-Start with the [analysis plan](analysis/analysis.md). The [benchmark inventory](analysis/docs/cpbench.md) describes the planned experiments, and the [results CSV](data/healthcp_bench_results.csv) contains the current export.
+Start with the [analysis overview](analysis/analysis.md) for the nine research questions, current findings and open questions. The [analysis plan](analysis/analysis-plan.md) describes the comparison methods. The [benchmark inventory](docs/cpbench.md) describes the planned experiments, and the [results CSV](data/healthcp_bench_results.csv) contains the current export.
 
-1. [Experiment inventory](analysis/01_experiment_inventory/inventory.ipynb) — check which results are available and comparable.
-2. [Exploratory analysis](analysis/02_exploratory_analysis/README.md) — run one focused notebook at a time.
+1. [Experiment inventory](analysis/01_experiment_inventory/inventory.ipynb) — check available results and use the [interaction map](analysis/01_experiment_inventory/interactions.ipynb) to find open comparisons.
+2. [Research coverage tracker](analysis/02_exploratory_analysis/README.md) — find the notebooks and next check for each question.
 3. [Research journal](analysis/03_research_journal.md) — record observations, competing explanations and follow-up checks.
 
 ## Results explorer
